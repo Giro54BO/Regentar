@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:regentar.com.py)",
+      "Bash(curl -s \"https://regentar.com.py\")",
+      "Bash(npx impeccable *)",
+      "Bash(open /Users/peterverastegui/Documents/GitHub/Regentar/index.html)",
+      "Bash(python3)"
+    ]
+  }
+}

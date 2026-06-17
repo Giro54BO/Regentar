@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-16T00:00:00Z",
+  "title": "Design System: Regentar",
+  "extensions": {
+    "colorMeta": {
+      "navy":           { "role": "primary",   "displayName": "Midnight Navy",   "canonical": "oklch(27% 0.075 247)", "tonalRamp": ["#0A1624", "#0F1F3D", "#1D355E", "#2A4A82", "#3D6199", "#6B8DB8", "#A3B9D4", "#D6E2EE"] },
+      "navy-deep":      { "role": "primary",   "displayName": "Deep Navy",        "canonical": "oklch(20% 0.07 247)",  "tonalRamp": ["#060C16", "#0F1F3D", "#1A2F52", "#253F6A", "#3A5885", "#6680A6", "#A0B4CA", "#D3DFE9"] },
+      "navy-ink":       { "role": "primary",   "displayName": "Navy Ink",         "canonical": "oklch(14% 0.055 247)", "tonalRamp": ["#040810", "#0A1624", "#111E30", "#1B2B42", "#2C3F58", "#566880", "#96A8BB", "#CDD7E2"] },
+      "orange":         { "role": "secondary", "displayName": "Burnt Orange",     "canonical": "oklch(60% 0.155 48)",  "tonalRamp": ["#5A2606", "#8B3A0A", "#B84D0F", "#DB6015", "#E8842C", "#F0A65E", "#F5C999", "#FBE9D5"] },
+      "orange-deep":    { "role": "secondary", "displayName": "Deep Ember",       "canonical": "oklch(52% 0.145 44)",  "tonalRamp": ["#4A1E05", "#7A3208", "#A2420D", "#B84D0F", "#CF6219", "#E0894A", "#ECBA8C", "#F6DFC7"] },
+      "ink":            { "role": "neutral",   "displayName": "True Ink",         "canonical": "oklch(15% 0.03 247)",  "tonalRamp": ["#060B0F", "#0F1822", "#1C2A38", "#2E3F52", "#4A5E72", "#7A8E9F", "#B0BFC9", "#E4EAF0"] },
+      "ink-muted":      { "role": "neutral",   "displayName": "Muted Ink",        "canonical": "oklch(45% 0.035 247)", "tonalRamp": ["#1A2430", "#2A3C4E", "#3D5166", "#5B6978", "#7A8E9F", "#9DAEBF", "#BDC9D4", "#DCE5EC"] },
+      "surface":        { "role": "neutral",   "displayName": "White",            "canonical": "oklch(100% 0 0)",      "tonalRamp": ["#CDD7E2", "#D6E2EE", "#DDE1E8", "#E8EDEF", "#F0F2F6", "#F4F6F9", "#F8F9FB", "#FFFFFF"] },
+      "surface-tinted": { "role": "neutral",   "displayName": "Tinted Surface",   "canonical": "oklch(97% 0.008 247)", "tonalRamp": ["#BFD0E0", "#CAD9E8", "#D6E2EE", "#DDE8F0", "#E8EFF5", "#EEF4F8", "#F4F6F9", "#F9FBFC"] },
+      "border":         { "role": "neutral",   "displayName": "Border",           "canonical": "oklch(89% 0.015 247)", "tonalRamp": ["#A0B5C8", "#B0C2D3", "#BDD0DF", "#C9DAEB", "#D5E3EF", "#DDE8F2", "#E8EEF4", "#F2F5F8"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Hero headings and primary section anchors. One per viewport." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, card titles." },
+      "title":    { "displayName": "Title",    "purpose": "Sub-section labels, form group headings." },
+      "body":     { "displayName": "Body",     "purpose": "All running prose. Max 65–75ch." },
+      "label":    { "displayName": "Label",    "purpose": "Nav items, form labels, tags. Uppercase only at this scale." }
+    },
+    "shadows": [
+      { "name": "hover-lift",      "value": "0 4px 16px rgba(15, 24, 34, 0.10)", "purpose": "Cards and interactive surfaces on hover only. Not a rest state." },
+      { "name": "modal-backdrop",  "value": "0 8px 40px rgba(15, 24, 34, 0.18)", "purpose": "Dialogs and floating panels." }
+    ],
+    "motion": [
+      { "name": "ease-out-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Default easing for state transitions (hover, focus, active)." },
+      { "name": "duration-fast",     "value": "150ms", "purpose": "Hover state changes on buttons and links." },
+      { "name": "duration-standard", "value": "250ms", "purpose": "Card lifts, nav transitions, panel reveals." },
+      { "name": "duration-enter",    "value": "350ms", "purpose": "Scroll-reveal entrances." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA. Orange background, white text, uppercase label. Appears at most once per section.",
+      "html": "<button class=\"ds-btn-primary\">CONTACTAR AHORA</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; background: #DB6015; color: #FFFFFF; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 40px; border: none; border-radius: 4px; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-primary:hover { background: #B84D0F; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #DB6015; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(0); } @media (prefers-reduced-motion: reduce) { .ds-btn-primary { transition: background 150ms; } .ds-btn-primary:hover { transform: none; } }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action. Transparent with navy border. Never the sole CTA on a page.",
+      "html": "<button class=\"ds-btn-ghost\">VER SERVICIOS</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #1D355E; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 13px 39px; border: 1.5px solid #1D355E; border-radius: 4px; cursor: pointer; transition: background 150ms cubic-bezier(0.2,0,0,1), border-color 150ms cubic-bezier(0.2,0,0,1); } .ds-btn-ghost:hover { background: #F4F6F9; border-color: #0F1F3D; color: #0F1F3D; } .ds-btn-ghost:focus-visible { outline: 2px solid #1D355E; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn-ghost { transition: none; } }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "The six sector cards (rubro). White on tinted bg, hover reveals orange accent and lifts.",
+      "html": "<a class=\"ds-service-card\" href=\"#\">\n  <div class=\"ds-service-card__image\"><img src=\"\" alt=\"Rubro Veterinario\" /></div>\n  <div class=\"ds-service-card__body\">\n    <h3 class=\"ds-service-card__title\">Rubro Veterinario</h3>\n    <p class=\"ds-service-card__desc\">Habilitación de establecimientos: depósitos y fábricas. Registros sanitarios ante SENACSA.</p>\n  </div>\n</a>",
+      "css": ".ds-service-card { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; transition: transform 250ms cubic-bezier(0.2,0,0,1), box-shadow 250ms cubic-bezier(0.2,0,0,1), border-color 250ms cubic-bezier(0.2,0,0,1); } .ds-service-card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(15,24,34,0.10); border-color: #DB6015; } .ds-service-card__image { width: 100%; aspect-ratio: 1; overflow: hidden; } .ds-service-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms cubic-bezier(0.2,0,0,1); } .ds-service-card:hover .ds-service-card__image img { transform: scale(1.04); } .ds-service-card__body { padding: 24px; } .ds-service-card__title { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 1.125rem; font-weight: 600; color: #1D355E; margin: 0 0 8px; line-height: 1.3; } .ds-service-card__desc { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 1rem; font-weight: 300; color: #5B6978; line-height: 1.65; margin: 0; } @media (prefers-reduced-motion: reduce) { .ds-service-card, .ds-service-card__image img { transition: none; } .ds-service-card:hover { transform: none; } }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Contact form fields. White bg, navy focus border. Placeholder at 4.5:1 contrast minimum.",
+      "html": "<div class=\"ds-field\">\n  <input class=\"ds-input\" type=\"text\" placeholder=\"Nombre *\" />\n</div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-input { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 1rem; font-weight: 300; color: #0F1822; background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 8px; padding: 14px 16px; width: 100%; box-sizing: border-box; transition: border-color 150ms cubic-bezier(0.2,0,0,1); } .ds-input::placeholder { color: #5B6978; } .ds-input:focus { outline: none; border-color: #1D355E; } .ds-input:focus-visible { outline: 2px solid #1D355E; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-input { transition: none; } }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Horizontal sticky nav. Logo left, links right. Active item gets orange underline.",
+      "html": "<nav class=\"ds-nav\">\n  <a class=\"ds-nav__logo\" href=\"/\">Regentar</a>\n  <ul class=\"ds-nav__links\">\n    <li><a class=\"ds-nav__link\" href=\"#que-hacemos\">QUÉ HACEMOS</a></li>\n    <li><a class=\"ds-nav__link\" href=\"#servicios\">SERVICIOS</a></li>\n    <li><a class=\"ds-nav__link\" href=\"#procesos\">PROCESOS</a></li>\n    <li><a class=\"ds-nav__link\" href=\"#estrategias\">ESTRATEGIAS</a></li>\n    <li><a class=\"ds-nav__link ds-nav__link--active\" href=\"#contacto\">CONTACTO</a></li>\n  </ul>\n</nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 64px; background: #FFFFFF; border-bottom: 1px solid transparent; transition: border-color 250ms cubic-bezier(0.2,0,0,1); position: sticky; top: 0; z-index: 100; } .ds-nav.scrolled { border-color: #DDE1E8; } .ds-nav__logo { font-family: 'Josefin Sans', system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; color: #1D355E; text-decoration: none; letter-spacing: -0.01em; } .ds-nav__links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; } .ds-nav__link { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0F1822; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color 150ms, border-color 150ms; } .ds-nav__link:hover { color: #1D355E; } .ds-nav__link--active { color: #DB6015; border-bottom-color: #DB6015; } @media (prefers-reduced-motion: reduce) { .ds-nav, .ds-nav__link { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Regulatory Architect",
+    "overview": "Regentar navigates Paraguay's regulatory landscape the way a seasoned architect reads a building code: with deep expertise, total precision, and no wasted gestures. The visual system reflects this. It is controlled and intentional — dark navy authority balanced against clean white space, with a single burnt-orange accent that means business and nothing else.\n\nThe design draws from two reference poles: BCG's editorial restraint (type-forward, institutional, confident) and Ocean Conservancy's purposeful clarity (strong color blocks, crisp photography, mission-driven hierarchy). The result is a site that feels like it was built by people who've been doing this for decades.\n\nThis system explicitly rejects the generic Latin American government portal (heavy, cluttered, decade-stale); the warm-and-friendly small business site (beige, approachable, amateur); and the startup SaaS aesthetic (gradient-heavy, purple-adjacent, impermanent).",
+    "keyCharacteristics": [
+      "Deep midnight navy as the primary brand surface — carries authority, not coldness",
+      "Burnt orange appears only where it matters: CTAs, active states, key highlights",
+      "Josefin Sans in two weights (600 display / 300 body) — no second typeface",
+      "White and lightly blue-tinted surfaces for reading comfort; no warm creams or beige",
+      "Flat-by-default layout; tonal layering communicates depth, not shadows",
+      "Motion is responsive, not performative — the site breathes, it doesn't dance"
+    ],
+    "rules": [
+      { "name": "The One Ember Rule",      "body": "Orange is used on ≤10% of any given screen. Reserve it for the moments that convert: the CTA button, the active link, the one number worth highlighting.", "section": "colors" },
+      { "name": "The No Warm Neutral Rule", "body": "All neutrals derive their tint from the navy's blue hue, not from warmth. Off-white means blue-cool here — not cream, not paper, not sand.", "section": "colors" },
+      { "name": "The Two-Weight Rule",     "body": "The system uses exactly two weights of Josefin Sans: 600 and 300. No 400, no 700, no mixing in a third weight.", "section": "typography" },
+      { "name": "The No-Serif Rule",       "body": "No second typeface is ever introduced for editorial warmth or headline personality. Josefin Sans 600 is the display font.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule","body": "No surface carries a shadow at rest. Shadows appear only in response to hover, focus, or modal state.", "section": "elevation" }
+    ],
+    "dos": [
+      "Use #DB6015 (orange) exclusively for CTAs, active states, and singular highlights",
+      "Derive all neutral tints from the navy's blue hue — #F4F6F9, not #FAF8F3",
+      "Use Josefin Sans 600 for all headings and labels; 300 for all body copy",
+      "Apply text-wrap: balance to all Display and Headline elements",
+      "Cap body line length at 65–75ch on content sections",
+      "Verify 4.5:1 contrast on all body text, placeholder text, and muted labels",
+      "Include prefers-reduced-motion alternatives for every transition"
+    ],
+    "donts": [
+      "Don't let the site look like a generic Latin American government portal — no heavy borders around everything, no cluttered 10-item nav, no dated table layouts",
+      "Don't use warm neutrals, beige, cream, sand, or paper backgrounds",
+      "Don't use purple gradients, neon accents, glassmorphism, or hero-metric templates",
+      "Don't use border-left as a colored accent stripe on cards or callouts",
+      "Don't use gradient text (background-clip: text)",
+      "Don't put the orange on more than 10% of any screen section",
+      "Don't introduce a second typeface",
+      "Don't add drop shadows to cards or sections at rest"
+    ]
+  }
+}

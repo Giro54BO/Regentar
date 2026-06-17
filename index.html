@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regentar — Planificación de la Innovación</title>
+  <meta name="description" content="Empresa especializada en regencia y asuntos regulatorios en Paraguay. Servicios de Regente en Paraguay, Regencia en Paraguay.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    /* === TOKENS === */
+    :root {
+      --navy:           #1D355E;
+      --navy-deep:      #0F1F3D;
+      --navy-ink:       #0A1624;
+      --orange:         #DB6015;
+      --orange-deep:    #B84D0F;
+      --ink:            #0F1822;
+      --ink-muted:      #55595E;
+      --surface:        #FFFFFF;
+      --surface-tinted: #FAFAFA;
+      --border:         #DDE1E8;
+      --shadow-hover:   0 4px 24px rgba(15,24,34,0.12);
+      --ease-out:       cubic-bezier(0.2,0,0,1);
+      --dur-fast:       150ms;
+      --dur-std:        250ms;
+      --dur-enter:      350ms;
+      --font:           'Josefin Sans', system-ui, sans-serif;
+      --max-w:          1120px;
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* === TYPOGRAPHY === */
+    .t-display {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .t-headline {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .t-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .t-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+    .t-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* === LAYOUT === */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    @media (max-width: 768px) { .container { padding: 0 16px; } }
+
+    /* === BUTTONS === */
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--surface);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 40px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--orange-deep); transform: translateY(-1px); }
+    .btn-primary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    .btn-ghost-light {
+      display: inline-block;
+      background: transparent;
+      color: var(--surface);
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 39px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.75); }
+    .btn-ghost-light:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    /* === NAV === */
+    #site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--dur-std) var(--ease-out),
+                  border-color var(--dur-std) var(--ease-out);
+    }
+    #site-nav.scrolled { background: var(--surface); border-bottom-color: var(--border); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo .logo-img {
+      height: 27px; width: auto;
+      transition: filter var(--dur-std) var(--ease-out);
+    }
+    /* On white nav, invert the white logo to navy-dark */
+    #site-nav.scrolled .nav-logo .logo-img {
+      filter: brightness(0) saturate(100%) invert(14%) sepia(40%) saturate(900%) hue-rotate(193deg) brightness(85%) contrast(95%);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-family: var(--font); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.80);
+      position: relative; padding-bottom: 4px;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 2px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--surface); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    #site-nav.scrolled .nav-links a { color: var(--ink-muted); }
+    #site-nav.scrolled .nav-links a:hover,
+    #site-nav.scrolled .nav-links a.active { color: var(--ink); }
+    .nav-cta {
+      font-family: var(--font); font-weight: 600; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--orange); color: var(--surface);
+      padding: 10px 24px; border-radius: 4px;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+    .nav-cta:hover { background: var(--orange-deep); transform: translateY(-1px); }
+
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 28px; padding: 4px; background: none; border: none; cursor: pointer;
+    }
+    .nav-hamburger span {
+      display: block; height: 2px; background: var(--surface); border-radius: 2px;
+      transition: background-color var(--dur-std) var(--ease-out),
+                  transform var(--dur-std) var(--ease-out),
+                  opacity var(--dur-std) var(--ease-out);
+    }
+    #site-nav.scrolled .nav-hamburger span { background: var(--ink); }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* Mobile nav */
+    #nav-mobile {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+      background: var(--navy); z-index: 99;
+      flex-direction: column; padding: 48px 32px 40px;
+      gap: 8px;
+    }
+    #nav-mobile.open { display: flex; }
+    #nav-mobile a {
+      font-family: var(--font); font-size: 1.5rem; font-weight: 600;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,0.80);
+      padding: 12px 0;
+      transition: color var(--dur-fast) var(--ease-out);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    #nav-mobile a:last-child { border-bottom: none; }
+    #nav-mobile a:hover, #nav-mobile a.active { color: var(--orange); }
+    #nav-mobile .mobile-cta {
+      margin-top: auto;
+      display: block; text-align: center;
+      background: var(--orange); color: var(--surface);
+      font-family: var(--font); font-weight: 600; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 14px 40px; border-radius: 4px;
+    }
+
+    /* === SCROLL REVEAL === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--dur-enter) var(--ease-out),
+                  transform var(--dur-enter) var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* === SECTION BASE === */
+    section { padding: 96px 0; }
+    @media (max-width: 768px) { section { padding: 64px 0; } }
+    .eyebrow { display: block; color: var(--orange); margin-bottom: 16px; }
+
+    /* === PHOTO STRIP (full-bleed visual break) === */
+    .img-strip { margin: 0; width: 100%; height: 400px; overflow: hidden; }
+    .img-strip img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block; filter: brightness(0.65) saturate(0.75);
+    }
+    @media (max-width: 768px) { .img-strip { height: 240px; } }
+
+    /* === HERO === */
+    #hero {
+      background-color: var(--navy-deep);
+      background-image:
+        linear-gradient(to bottom, rgba(13,25,48,0.82) 0%, rgba(13,25,48,0.90) 100%),
+        url('https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 0 96px;
+    }
+    .hero-headline { color: var(--surface); margin-bottom: 32px; }
+    .hero-body {
+      color: rgba(255,255,255,0.72); max-width: 60ch;
+      margin-bottom: 48px; font-size: 1.0625rem;
+    }
+    .hero-body strong { color: var(--surface); font-weight: 600; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* === BRAND STATEMENT === */
+    #brand-statement { background: var(--surface-tinted); padding: 64px 0; }
+    .brand-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .brand-cols p { color: var(--ink-muted); max-width: 55ch; }
+    @media (max-width: 768px) { .brand-cols { grid-template-columns: 1fr; gap: 24px; } }
+
+    /* === QUÉ HACEMOS === */
+    #que-hacemos { background: var(--surface); }
+    .qh-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    @media (max-width: 768px) { .qh-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .qh-copy h2 { margin-bottom: 24px; }
+    .qh-copy p { color: var(--ink-muted); max-width: 52ch; margin-bottom: 16px; }
+    .qh-copy p strong { color: var(--ink); font-weight: 600; }
+    .pillar-list { display: flex; flex-direction: column; gap: 12px; }
+    .pillar {
+      display: flex; align-items: center; gap: 20px;
+      background: var(--surface-tinted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px 24px;
+      transition: box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .pillar:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .pillar-num { font-size: 1.25rem; font-weight: 600; color: var(--orange); min-width: 2rem; }
+    .pillar-name { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+
+    /* === SERVICIOS === */
+    #servicios { background: var(--surface-tinted); }
+    .servicios-intro { max-width: 64ch; margin-bottom: 64px; }
+    .servicios-intro h2 { margin-bottom: 24px; }
+    .servicios-intro p { color: var(--ink-muted); margin-bottom: 16px; }
+    .servicios-intro p:last-child { margin-bottom: 0; }
+    .rubros-kicker { display: block; margin-bottom: 24px; color: var(--ink-muted); }
+    .rubros-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .rubro-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow var(--dur-std) var(--ease-out), transform var(--dur-std) var(--ease-out);
+    }
+    .rubro-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange); transform: scaleX(0); transform-origin: left;
+      transition: transform var(--dur-std) var(--ease-out);
+    }
+    .rubro-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+    .rubro-card:hover::after { transform: scaleX(1); }
+    .rubro-card-img {
+      width: 100%; height: 176px; overflow: hidden; flex-shrink: 0;
+    }
+    .rubro-card-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block;
+      filter: brightness(0.92) saturate(0.80);
+      transition: transform var(--dur-std) var(--ease-out), filter var(--dur-std) var(--ease-out);
+    }
+    .rubro-card:hover .rubro-card-img img {
+      transform: scale(1.05);
+      filter: brightness(0.98) saturate(0.90);
+    }
+    .rubro-card-body { padding: 24px; flex: 1; }
+    .rubro-title { color: var(--navy); margin-bottom: 10px; }
+    .rubro-body { color: var(--ink-muted); font-size: 0.9375rem; margin-bottom: 16px; }
+    .rubro-entity { color: var(--orange); }
+
+    /* === ENTIDADES === */
+    #entidades { background: var(--surface); }
+    .entidades-head { text-align: center; margin-bottom: 56px; }
+    .entidades-head h2 { max-width: 22ch; margin: 12px auto 16px; }
+    .entidades-head p { color: var(--ink-muted); max-width: 48ch; margin: 0 auto; }
+    .entities-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+    }
+    @media (max-width: 900px) { .entities-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { .entities-grid { grid-template-columns: repeat(2, 1fr); } }
+    .entity-card {
+      background: var(--surface-tinted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 24px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      text-align: center;
+      transition: box-shadow var(--dur-fast) var(--ease-out);
+    }
+    .entity-card:hover { box-shadow: var(--shadow-hover); }
+    .entity-icon {
+      width: 44px; height: 44px; background: var(--navy); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .entity-icon svg { width: 22px; height: 22px; }
+    .entity-abbr { color: var(--navy); }
+    .entity-desc { color: var(--ink-muted); font-size: 0.8rem; font-weight: 300; }
+
+    /* === CÓMO TRABAJAMOS === */
+    #como-trabajamos { background: var(--navy); }
+    .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+    @media (max-width: 768px) { .ct-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .ct-heading { color: var(--surface); }
+    .ct-paras { display: flex; flex-direction: column; gap: 24px; }
+    .ct-paras p { color: rgba(255,255,255,0.72); max-width: 55ch; }
+    .ct-paras p strong { color: var(--surface); font-weight: 600; }
+
+    /* === PROCESOS === */
+    #procesos { background: var(--surface-tinted); }
+    .procesos-header { margin-bottom: 48px; }
+    .procesos-header h2 { margin-top: 12px; margin-bottom: 12px; }
+    .procesos-header p { color: var(--ink-muted); }
+    .steps { display: flex; flex-direction: column; max-width: 600px; }
+    .step { display: flex; gap: 24px; }
+    .step-track { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .step-dot {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--orange);
+      color: var(--surface); font-weight: 600; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; z-index: 1;
+    }
+    .step-line { flex: 1; width: 2px; background: var(--border); min-height: 24px; }
+    .step:last-child .step-line { display: none; }
+    .step-copy { padding: 8px 0 32px; }
+    .step:last-child .step-copy { padding-bottom: 0; }
+    .step-copy p { color: var(--ink); font-size: 1.0625rem; }
+
+    /* === ESTRATEGIAS === */
+    #estrategias { background: var(--surface); }
+    .estrategias-head { margin-bottom: 56px; max-width: 52ch; }
+    .estrategias-head h2 { margin-top: 12px; }
+    .est-list { border-top: 1px solid var(--border); }
+    .est-row {
+      display: grid; grid-template-columns: 96px 1fr; gap: 32px;
+      align-items: center; padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .est-row:hover { background: var(--surface-tinted); }
+    .est-num {
+      font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 600;
+      color: var(--orange); line-height: 1; text-align: right;
+    }
+    .est-text { color: var(--ink); font-size: 1.25rem; font-weight: 300; max-width: 55ch; }
+    @media (max-width: 600px) {
+      .est-row { grid-template-columns: 64px 1fr; gap: 20px; padding: 28px 0; }
+      .est-text { font-size: 1.0625rem; }
+    }
+
+    /* === FAQ === */
+    #faq { background: var(--surface-tinted); }
+    .faq-head { margin-bottom: 48px; }
+    .faq-head h2 { margin-top: 12px; margin-bottom: 12px; }
+    .faq-head p { color: var(--ink-muted); max-width: 52ch; }
+    .faq-list { max-width: 720px; border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-btn {
+      width: 100%; text-align: left; padding: 24px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      font-family: var(--font); font-weight: 600; font-size: 1.0625rem; color: var(--ink);
+      background: none; border: none; cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .faq-btn:hover { color: var(--navy); }
+    .faq-icon {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.125rem; line-height: 1; color: var(--ink-muted);
+      transition: border-color var(--dur-fast) var(--ease-out),
+                  background var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-std) var(--ease-out);
+    }
+    .faq-item.open .faq-icon {
+      border-color: var(--orange); background: var(--orange);
+      color: var(--surface); transform: rotate(45deg);
+    }
+    .faq-answer { overflow: hidden; max-height: 0; transition: max-height var(--dur-std) var(--ease-out); }
+    .faq-item.open .faq-answer { max-height: 500px; }
+    .faq-answer-body { padding-bottom: 24px; color: var(--ink-muted); max-width: 64ch; }
+
+    /* === CONTACTO === */
+    #contacto { background: var(--navy); }
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+    @media (max-width: 768px) { .contacto-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .contacto-info h2 { color: var(--surface); margin-top: 12px; margin-bottom: 24px; }
+    .contacto-info > p { color: rgba(255,255,255,0.72); max-width: 42ch; margin-bottom: 40px; }
+    .contact-details { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(255,255,255,0.80);
+    }
+    .contact-item a { color: rgba(255,255,255,0.80); transition: color var(--dur-fast) var(--ease-out); }
+    .contact-item a:hover { color: var(--orange); }
+    .contact-ico {
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-ico svg { width: 16px; height: 16px; }
+
+    /* Form card */
+    .form-card { background: var(--surface); border-radius: 8px; padding: 32px; }
+    .form-card-title { color: var(--ink); margin-bottom: 4px; }
+    .form-sub { color: var(--ink-muted); font-size: 0.9375rem; display: block; margin-bottom: 28px; }
+    .form-req-note { font-size: 0.8125rem; color: var(--ink-muted); margin-bottom: 20px; }
+    .form-req-note span { color: var(--orange); }
+    .fgroup { margin-bottom: 16px; }
+    .flabel {
+      display: block; font-family: var(--font); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;
+    }
+    .flabel .req { color: var(--orange); margin-left: 2px; }
+    .finput, .ftextarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+      font-family: var(--font); font-weight: 300; font-size: 1rem; color: var(--ink);
+      transition: border-color var(--dur-fast) var(--ease-out);
+      appearance: none;
+    }
+    .finput::placeholder, .ftextarea::placeholder { color: var(--ink-muted); }
+    .finput:focus, .ftextarea:focus { outline: none; border-color: var(--navy); }
+    .finput.err, .ftextarea.err { border-color: #CC2200; }
+    .ferror {
+      display: none; color: #CC2200; font-size: 0.875rem; font-weight: 300;
+      margin-top: 4px;
+    }
+    .ferror.show { display: block; }
+    .ftextarea { resize: vertical; min-height: 110px; }
+    .fsubmit {
+      width: 100%; background: var(--orange); color: var(--surface);
+      border: none; border-radius: 4px; padding: 14px 40px;
+      font-family: var(--font); font-weight: 600; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
+    }
+    .fsubmit:hover { background: var(--orange-deep); transform: translateY(-1px); }
+    .fsubmit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .fbanner {
+      display: none; color: #CC2200; font-size: 0.875rem; margin-top: 12px;
+    }
+    .fbanner.show { display: block; }
+    .fsuccess { display: none; text-align: center; padding: 48px 24px; }
+    .fsuccess.show { display: block; }
+    .fsuccess-icon {
+      width: 52px; height: 52px; background: var(--navy); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+    }
+    .fsuccess h4 { color: var(--ink); font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+    .fsuccess p { color: var(--ink-muted); }
+
+    /* === FOOTER === */
+    #footer { background: var(--navy-ink); padding: 48px 0; }
+    .footer-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px; margin-bottom: 32px;
+    }
+    .footer-logo { font-weight: 600; font-size: 1.125rem; color: var(--surface); }
+    .footer-logo em { font-style: normal; color: var(--orange); }
+    .footer-nav { display: flex; gap: 32px; flex-wrap: wrap; }
+    .footer-nav a {
+      font-family: var(--font); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .footer-nav a:hover { color: rgba(255,255,255,0.80); }
+    .footer-copy {
+      font-size: 0.8125rem; font-weight: 300;
+      color: rgba(255,255,255,0.30);
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+    }
+    .footer-copy a { color: inherit; transition: color var(--dur-fast) var(--ease-out); }
+    .footer-copy a:hover { color: rgba(255,255,255,0.60); }
+
+    /* === WHATSAPP FLOAT === */
+    #wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      display: flex; align-items: center; gap: 12px;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity var(--dur-enter) var(--ease-out),
+                  transform var(--dur-enter) var(--ease-out);
+    }
+    #wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
+    .wa-tip {
+      background: var(--ink); color: var(--surface);
+      font-size: 0.875rem; font-weight: 300;
+      padding: 8px 14px; border-radius: 8px;
+      white-space: nowrap; position: relative;
+    }
+    .wa-tip::after {
+      content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+      border: 6px solid transparent; border-left-color: var(--ink); border-right: none;
+    }
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: transform var(--dur-fast) var(--ease-out),
+                  filter var(--dur-fast) var(--ease-out);
+    }
+    .wa-btn:hover { transform: scale(1.08); filter: brightness(1.08); }
+    .wa-img { width: 72px; height: auto; display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #wa-float { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav" aria-label="Navegación principal">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><img src="Assets/logo-regentar-light.webp" alt="Regentar" class="logo-img"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#que-hacemos">¿Qué Hacemos?</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#procesos">Procesos</a></li>
+        <li><a href="#estrategias">Estrategias</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#contacto" class="nav-cta">Contactar</a>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="nav-mobile" role="dialog" aria-modal="true" aria-label="Menú móvil">
+  <a href="#que-hacemos">¿Qué Hacemos?</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#procesos">Procesos</a>
+  <a href="#estrategias">Estrategias</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contacto" class="mobile-cta">Contactar ahora</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div class="container">
+    <span class="t-label eyebrow reveal">Asuntos Regulatorios · Paraguay</span>
+    <h1 class="t-display hero-headline reveal">Planificación de la Innovación</h1>
+    <p class="t-body hero-body reveal">
+      Somos una empresa consultora especializada en regencia y asuntos regulatorios, donde le brindamos nuestra prolongada y amplia experiencia y profesionalismo para gestionar la correcta comercialización de sus productos; en tiempo y forma, pero sobre todo, en <strong>REGLA.</strong>
+    </p>
+    <div class="hero-ctas reveal">
+      <a href="#contacto" class="btn-primary">Solicitar Consulta</a>
+      <a href="#servicios" class="btn-ghost-light">Nuestros Servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STATEMENT -->
+<section id="brand-statement" aria-label="Propósito">
+  <div class="container">
+    <div class="brand-cols">
+      <p class="t-body reveal">Con nuestro equipo de expertos, brindamos servicios de consultoría regulatoria completa para garantizar que sus productos cumplan con todos los requerimientos legales aplicables en cada rubro.</p>
+      <p class="t-body reveal">Trabajamos para identificar y superar cualquier desafío regulatorio, asegurando que sus productos lleguen al mercado de manera oportuna, eficiente y en total conformidad con las leyes y normativas pertinentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACEMOS -->
+<section id="que-hacemos" aria-label="¿Qué Hacemos?">
+  <div class="container">
+    <div class="qh-grid">
+      <div class="qh-copy">
+        <span class="t-label eyebrow reveal">Nuestro Enfoque</span>
+        <h2 class="t-headline reveal">¿Qué hacemos?</h2>
+        <p class="t-body reveal">Nos encargamos de la Regencia y del Asesoramiento Técnico integral de su empresa, abarcando desde la importación o fabricación de sus productos hasta su almacenamiento y distribución.</p>
+        <p class="t-body reveal">Nuestra consultoría se basa en un esquema de <strong>NORMAS, PROCESOS y BUENAS PRÁCTICAS REGULATORIAS,</strong> asegurando que su negocio cumpla con todas las regulaciones.</p>
+      </div>
+      <div class="pillar-list">
+        <div class="pillar reveal">
+          <span class="pillar-num">01</span>
+          <span class="pillar-name">Regencia</span>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar-num">02</span>
+          <span class="pillar-name">Asesoramiento Técnico</span>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar-num">03</span>
+          <span class="pillar-name">BPM / BPA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUESTROS SERVICIOS -->
+<section id="servicios" aria-label="Nuestros Servicios">
+  <div class="container">
+    <div class="servicios-intro">
+      <span class="t-label eyebrow reveal">Cobertura Regulatoria</span>
+      <h2 class="t-headline reveal">Nuestros Servicios</h2>
+      <p class="t-body reveal">Actuamos como enlace y nexo entre su Empresa y las principales Entidades Regulatorias del Paraguay: SENACSA, DINAVISA/INAN, SENAVE, SENAD, MADES y DINAPI.</p>
+      <p class="t-body reveal">La base de nuestro servicio es la Regencia y Asesoramiento Técnico Integral de forma permanente. Nuestro equipo profesional está formado por expertos especializados en cada área y rubro específico, con amplia experiencia y trayectoria laboral; con sus respectivos registros profesionales habilitados y actualizados.</p>
+    </div>
+    <span class="t-label rubros-kicker reveal">Rubros que Abarcamos</span>
+    <div class="rubros-grid">
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/29847554/pexels-photo-29847554.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Herd of Brahman cattle in a corral" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Rubro Veterinario</h3>
+          <p class="t-body rubro-body">Habilitación de establecimientos: depósitos y fábricas. Registros sanitarios de productos relacionados a fármacos, alimentos, biológicos, productos de diagnóstico.</p>
+          <span class="t-label rubro-entity">SENACSA</span>
+        </div>
+      </article>
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/3735711/pexels-photo-3735711.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Laboratorio farmacéutico de vigilancia sanitaria" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Vigilancia Sanitaria Humana</h3>
+          <p class="t-body rubro-body">Habilitación de establecimientos: depósitos y fábricas. Registros sanitarios de productos relacionados a medicamentos, alimentos, higiene y belleza, cuidado personal, insecticidas, diagnóstico, biológicos y más.</p>
+          <span class="t-label rubro-entity">DINAVISA / INAN</span>
+        </div>
+      </article>
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/7722638/pexels-photo-7722638.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Productos farmacéuticos controlados" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Productos Controlados</h3>
+          <p class="t-body rubro-body">Consultoría integral para la adecuada importación, comercialización o uso de productos controlados que contengan sustancias con estricta vigilancia sanitaria.</p>
+          <span class="t-label rubro-entity">DINAVISA · SENAD</span>
+        </div>
+      </article>
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/4148472/pexels-photo-4148472.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Energías renovables y licencias ambientales" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Licencias Ambientales</h3>
+          <p class="t-body rubro-body">Asesoramiento integral para la obtención de licencias ambientales de acuerdo a cada rubro característico de cada Compañía, acompañando el Plan de Gestión Ambiental.</p>
+          <span class="t-label rubro-entity">MADES</span>
+        </div>
+      </article>
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/9854639/pexels-photo-9854639.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Granos y semillas agrícolas" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Semillas, Vegetales y Fertilizantes</h3>
+          <p class="t-body rubro-body">Habilitación de establecimientos: depósitos y fraccionadoras. Registros de productos relacionados a semillas, vegetales, fertilizantes, biofertilizantes, agroquímicos e insumos agrícolas.</p>
+          <span class="t-label rubro-entity">SENAVE</span>
+        </div>
+      </article>
+      <article class="rubro-card reveal">
+        <div class="rubro-card-img">
+          <img src="https://images.pexels.com/photos/7661590/pexels-photo-7661590.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Registro de marcas y propiedad intelectual" loading="lazy">
+        </div>
+        <div class="rubro-card-body">
+          <h3 class="t-title rubro-title">Registro de Marcas</h3>
+          <p class="t-body rubro-body">Asesoramiento para el registro de marcas y derechos de exclusividad para Empresas.</p>
+          <span class="t-label rubro-entity">DINAPI</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ENTIDADES REGULATORIAS -->
+<section id="entidades" aria-label="Entidades Regulatorias">
+  <div class="container">
+    <div class="entidades-head reveal">
+      <span class="t-label eyebrow">Entidades Regulatorias</span>
+      <h2 class="t-headline">Somos el nexo entre su Empresa y las principales Entidades Regulatorias del Paraguay</h2>
+      <p class="t-body">La base de nuestro servicio es la Regencia y el Asesoramiento Técnico Integral de forma permanente.</p>
+    </div>
+    <div class="entities-grid">
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="7" cy="6.5" r="1.5" fill="#fff"/><circle cx="10.5" cy="4.5" r="1.5" fill="#fff"/><circle cx="13.5" cy="4.5" r="1.5" fill="#fff"/><circle cx="17" cy="6.5" r="1.5" fill="#fff"/><path d="M12 10c-3.5 0-6.5 2.5-6.5 5.5 0 2.2 2.5 4.5 6.5 4.5s6.5-2.3 6.5-4.5C18.5 12.5 15.5 10 12 10z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">SENACSA</span>
+        <span class="entity-desc">Veterinario</span>
+      </div>
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L4 6.5v5.5c0 4.8 3.4 8.5 8 10 4.6-1.5 8-5.2 8-10V6.5L12 3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="12" x2="15" y2="12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">DINAVISA</span>
+        <span class="entity-desc">Salud Humana</span>
+      </div>
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="13" x2="22" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="5" y1="17" x2="19" y2="17" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="5" x2="12" y2="3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">INAN</span>
+        <span class="entity-desc">Alimentación</span>
+      </div>
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="12" y1="22" x2="12" y2="12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 12c0-5 5.5-9 5.5-9S16 10 12 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14c0-4-5.5-7-5.5-7S7.5 13 12 14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">SENAVE</span>
+        <span class="entity-desc">Semillas y Agro</span>
+      </div>
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="11" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 11V7a4 4 0 018 0v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.5" fill="#fff"/></svg>
+        </div>
+        <span class="t-label entity-abbr">SENAD</span>
+        <span class="entity-desc">Controlados</span>
+      </div>
+      <div class="entity-card reveal">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L3 17h18L12 3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="17" x2="12" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="21" x2="15" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">MADES</span>
+        <span class="entity-desc">Ambiental</span>
+      </div>
+    </div>
+    <!-- DINAPI centered row -->
+    <div style="display:flex; justify-content:center; margin-top:16px;">
+      <div class="entity-card reveal" style="width: calc(100% / 6 - 14px); min-width: 120px; max-width: 180px;">
+        <div class="entity-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A7 7 0 105 12c.8.8 1.3 1.5 1.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18h6M10 22h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="t-label entity-abbr">DINAPI</span>
+        <span class="entity-desc">Marcas y PI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="como-trabajamos" aria-label="¿Cómo Trabajamos?">
+  <div class="container">
+    <div class="ct-grid">
+      <div>
+        <span class="t-label reveal" style="display:block; color:var(--orange); margin-bottom:16px;">Nuestra Metodología</span>
+        <h2 class="t-headline ct-heading reveal">¿Cómo trabajamos?</h2>
+      </div>
+      <div class="ct-paras">
+        <p class="t-body reveal">Entendemos la importancia de comercializar sus productos de manera eficaz, rápida y cumpliendo con las regulaciones; por ese motivo, acompañamos la planificación estratégica, metas de marketing y la innovación para lograr sus <strong>OBJETIVOS.</strong></p>
+        <p class="t-body reveal">Trabajamos en contacto permanente con las áreas involucradas, a través de un flujo de trabajo y seguimiento continuo.</p>
+        <p class="t-body reveal">Con nuestro asesoramiento, su empresa dispondrá de toda la información y documentación necesaria de forma rápida y actualizada.</p>
+        <p class="t-body reveal">Nos aseguramos de que sus productos, fábricas, depósitos y establecimientos estén <strong>AUTORIZADOS,</strong> de acuerdo con las disposiciones y leyes vigentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESOS -->
+<section id="procesos" aria-label="Procesos">
+  <div class="container">
+    <div class="procesos-header">
+      <span class="t-label eyebrow reveal">Paso a Paso</span>
+      <h2 class="t-headline reveal">¿Está interesado en contratar nuestros servicios?</h2>
+      <p class="t-body reveal">El proceso es directo. Contáctenos y trabajamos juntos desde el primer día.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-track"><div class="step-dot">1</div><div class="step-line"></div></div>
+        <div class="step-copy"><p class="t-body">Comuníquese con nosotros.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-track"><div class="step-dot">2</div><div class="step-line"></div></div>
+        <div class="step-copy"><p class="t-body">Agendemos una reunión.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-track"><div class="step-dot">3</div><div class="step-line"></div></div>
+        <div class="step-copy"><p class="t-body">Analizamos juntos las necesidades de su empresa.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-track"><div class="step-dot">4</div><div class="step-line"></div></div>
+        <div class="step-copy"><p class="t-body">Diseñamos un plan de trabajo.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-track"><div class="step-dot">5</div><div class="step-line"></div></div>
+        <div class="step-copy"><p class="t-body">Ejecutamos el plan.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIAS -->
+<section id="estrategias" aria-label="Estrategias">
+  <div class="container">
+    <div class="estrategias-head">
+      <h2 class="t-headline reveal">Nuestras Estrategias Claves</h2>
+    </div>
+    <div class="est-list">
+      <div class="est-row reveal">
+        <div class="est-num">01</div>
+        <p class="est-text">Ofrecemos un servicio eficiente y efectivo.</p>
+      </div>
+      <div class="est-row reveal">
+        <div class="est-num">02</div>
+        <p class="est-text">Obtenemos resultados óptimos.</p>
+      </div>
+      <div class="est-row reveal">
+        <div class="est-num">03</div>
+        <p class="est-text">Aseguramos el éxito de su empresa mediante el cumplimiento de las regulaciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-label="Preguntas Frecuentes">
+  <div class="container">
+    <div class="faq-head">
+      <span class="t-label eyebrow reveal">Preguntas Frecuentes</span>
+      <h2 class="t-headline reveal">Preguntas que nos hacen</h2>
+      <p class="t-body reveal">Respuestas directas a las consultas más comunes sobre nuestros servicios.</p>
+    </div>
+    <div class="faq-list" role="list">
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Qué es la regencia y por qué necesito un regente para mis productos?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">La regencia es la figura profesional habilitada por las entidades regulatorias paraguayas para avalar técnicamente la importación, fabricación y comercialización de productos regulados. Sin un regente habilitado y actualizado, sus productos no pueden obtener ni mantener sus registros sanitarios.</p>
+        </div>
+      </div>
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Cuánto tiempo tarda un registro sanitario en Paraguay?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">Los plazos varían según la entidad regulatoria y el tipo de producto. Los registros ante DINAVISA/INAN pueden tomar entre 3 y 12 meses; los de SENACSA, entre 2 y 8 meses. Una documentación completa y bien presentada es el factor que más influye en la velocidad del proceso.</p>
+        </div>
+      </div>
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Trabajan con empresas extranjeras que quieren ingresar al mercado paraguayo?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">Sí. Acompañamos a empresas multinacionales y extranjeras en todo el proceso de entrada al mercado paraguayo: desde la evaluación regulatoria inicial hasta la obtención de habilitaciones, registros sanitarios y licencias necesarias para operar legalmente en el país.</p>
+        </div>
+      </div>
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Qué documentación necesito para iniciar el proceso?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">Los requisitos dependen del tipo de producto y la entidad regulatoria correspondiente. En nuestra primera reunión analizamos su situación específica y le entregamos una lista detallada de lo que necesita. No comience a reunir documentación antes de esa consulta inicial — los requerimientos varían significativamente entre rubros.</p>
+        </div>
+      </div>
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Pueden gestionar la renovación de registros vencidos o próximos a vencer?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">Sí. La gestión de renovaciones es parte central de nuestro servicio de regencia permanente. Mantenemos un seguimiento activo del estado de sus registros y los gestionamos antes de que venzan, evitando interrupciones en la comercialización de sus productos.</p>
+        </div>
+      </div>
+
+      <!-- DRAFT — review with client -->
+      <div class="faq-item" role="listitem">
+        <button class="faq-btn" aria-expanded="false">
+          ¿Ofrecen asesoría para productos controlados o sustancias de uso restringido?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer">
+          <p class="t-body faq-answer-body">Sí. Brindamos consultoría integral para la importación, comercialización y uso de productos controlados, gestionando los trámites ante DINAVISA y SENAD con total cumplimiento de los marcos legales vigentes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" aria-label="Contacto">
+  <div class="container">
+    <div class="contacto-grid">
+
+      <div class="contacto-info">
+        <span class="t-label reveal" style="display:block; color:var(--orange); margin-bottom:12px;">Contáctenos</span>
+        <h2 class="t-headline reveal">Hablemos de su situación regulatoria</h2>
+        <p class="t-body reveal">Cuéntenos su caso. Nuestro equipo de especialistas le responde con un análisis concreto de los pasos a seguir.</p>
+        <div class="contact-details">
+          <div class="contact-item reveal">
+            <div class="contact-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <a href="tel:+595971600500" class="t-body">+595 971 600 500</a>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/>
+                <polyline points="22,6 12,13 2,6" stroke="var(--orange)" stroke-width="2"/>
+              </svg>
+            </div>
+            <a href="mailto:info@regentar.com.py" class="t-body">info@regentar.com.py</a>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-ico">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="9" r="2.5" stroke="var(--orange)" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="t-body">Asunción, Paraguay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3 class="t-title form-card-title">Complete sus datos</h3>
+        <span class="form-sub t-body">en caso de que quiera que nos pongamos en contacto con usted</span>
+
+        <form id="contact-form" novalidate>
+          <p class="form-req-note">Los campos marcados con <span>*</span> son obligatorios</p>
+
+          <div class="fgroup">
+            <label class="flabel" for="f-nombre">Nombre<span class="req">*</span></label>
+            <input class="finput" type="text" id="f-nombre" name="nombre" placeholder="Su nombre completo" required autocomplete="name">
+            <span class="ferror" id="e-nombre" role="alert">Esto es un campo obligatorio.</span>
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="f-email">Email<span class="req">*</span></label>
+            <input class="finput" type="email" id="f-email" name="email" placeholder="su@empresa.com" required autocomplete="email">
+            <span class="ferror" id="e-email" role="alert">Introduzca una dirección de correo electrónico válida.</span>
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="f-tel">Teléfono</label>
+            <input class="finput" type="tel" id="f-tel" name="telefono" placeholder="+595 XXX XXX XXX" autocomplete="tel">
+          </div>
+
+          <div class="fgroup">
+            <label class="flabel" for="f-msg">Consulta o Mensaje</label>
+            <textarea class="ftextarea" id="f-msg" name="mensaje" placeholder="Describa brevemente su consulta regulatoria…" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="fsubmit" id="f-submit">Contactar ahora</button>
+          <span class="fbanner" id="f-banner" role="alert">Corrija los errores antes de enviar este formulario.</span>
+        </form>
+
+        <div class="fsuccess" id="f-success" aria-live="polite">
+          <div class="fsuccess-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h4>¡Mensaje enviado!</h4>
+          <p class="t-body">Gracias por contactarnos. Nos comunicaremos con usted a la brevedad.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a href="#" class="footer-logo"><img src="Assets/logo-regentar-light.webp" alt="Regentar" class="logo-img" style="height:24px;"></a>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#que-hacemos">¿Qué Hacemos?</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#procesos">Procesos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <p class="t-body footer-copy">
+      © <span id="footer-year"></span> Regentar · Asunción, Paraguay ·
+      <a href="mailto:info@regentar.com.py">info@regentar.com.py</a>
+    </p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div id="wa-float" aria-label="Chat por WhatsApp">
+  <span class="wa-tip">¿Necesita ayuda?</span>
+  <a class="wa-btn" href="https://wa.me/595971600500?text=%C2%A1Hola!%20REGENTAR" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <img src="Assets/WhatsApp-Icon.svg" alt="" aria-hidden="true" class="wa-img">
+  </a>
+</div>
+
+<script>
+  // Footer year
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // Sticky nav
+  const nav = document.getElementById('site-nav');
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a, #nav-mobile a:not(.mobile-cta)');
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => secObs.observe(s));
+
+  // Mobile nav
+  const toggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('nav-mobile');
+  function closeMobile() {
+    toggle.classList.remove('open');
+    mobileNav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  toggle.addEventListener('click', () => {
+    const open = mobileNav.classList.contains('open');
+    if (open) { closeMobile(); }
+    else {
+      toggle.classList.add('open');
+      mobileNav.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobile));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) { closeMobile(); toggle.focus(); }
+  });
+
+  // Scroll reveal
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  } else {
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-btn');
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Contact form
+  const form = document.getElementById('contact-form');
+  const fSuccess = document.getElementById('f-success');
+  const fBanner = document.getElementById('f-banner');
+
+  function fieldErr(inputId, errId, condition) {
+    const inp = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (condition) {
+      inp.classList.add('err'); err.classList.add('show');
+      inp.setAttribute('aria-invalid', 'true');
+      inp.setAttribute('aria-describedby', errId);
+    } else {
+      inp.classList.remove('err'); err.classList.remove('show');
+      inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby');
+    }
+    return condition;
+  }
+
+  document.getElementById('f-nombre').addEventListener('blur', function() {
+    fieldErr('f-nombre', 'e-nombre', !this.value.trim());
+  });
+  document.getElementById('f-email').addEventListener('blur', function() {
+    const v = this.value.trim();
+    fieldErr('f-email', 'e-email', !v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = document.getElementById('f-nombre').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const tel = document.getElementById('f-tel').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+
+    let bad = false;
+    if (fieldErr('f-nombre', 'e-nombre', !nombre)) bad = true;
+    if (fieldErr('f-email', 'e-email', !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) bad = true;
+
+    if (bad) {
+      fBanner.classList.add('show');
+      form.querySelector('.err').focus();
+      return;
+    }
+    fBanner.classList.remove('show');
+
+    const subject = encodeURIComponent('Consulta desde regentar.com.py');
+    const body = encodeURIComponent(
+      'Nombre: ' + nombre +
+      '\nEmail: ' + email +
+      '\nTeléfono: ' + (tel || 'No proporcionado') +
+      '\n\nMensaje:\n' + (msg || 'Sin mensaje adicional')
+    );
+    window.location.href = 'mailto:info@regentar.com.py?subject=' + subject + '&body=' + body;
+
+    setTimeout(() => {
+      form.style.display = 'none';
+      fSuccess.classList.add('show');
+    }, 400);
+  });
+
+  // WhatsApp float — 3s delay
+  setTimeout(() => document.getElementById('wa-float').classList.add('show'), 3000);
+</script>
+</body>
+</html>
